@@ -1,0 +1,111 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Folder {
+  id           String   @id @default(cuid())
+  name         String
+  slug         String   @unique
+  description  String   @default("")
+  coverMediaId String?
+  sortOrder    Int      @default(0)
+  isPublished  Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  media        Media[]
+
+  @@index([isPublished, sortOrder])
+}
+
+model Media {
+  id              String    @id @default(cuid())
+  folderId        String
+  folder          Folder    @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  type            String
+  filename        String
+  originalName    String
+  mimeType        String
+  storageProvider String    @default("local")
+  storageKey      String?
+  secureUrl       String?
+  caption         String?
+  altText         String?
+  sortOrder       Int       @default(0)
+  isPublished     Boolean   @default(false)
+  isFeatured      Boolean   @default(false)
+  createdAt       DateTime  @default(now())
+  services        Service[] @relation("ServiceImage")
+
+  @@unique([storageProvider, storageKey])
+  @@index([folderId, isPublished, sortOrder])
+  @@index([isFeatured])
+}
+
+model SiteSettings {
+  id            String   @id @default("singleton")
+  businessName  String?
+  ownerName     String?
+  phone         String?
+  whatsapp      String?
+  email         String?
+  addressLine1  String?
+  addressLine2  String?
+  city          String?
+  region        String?
+  postalCode    String?
+  country       String?
+  businessHours String?
+  serviceArea   String?
+  mapUrl        String?
+  tagline       String?
+  aboutText     String?  @db.Text
+  websiteUrl    String?
+  instagramUrl  String?
+  facebookUrl   String?
+  pinterestUrl  String?
+  youtubeUrl    String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @default(now()) @updatedAt
+}
+
+model Service {
+  id           String   @id @default(cuid())
+  title        String
+  slug         String   @unique
+  summary      String   @default("") @db.Text
+  description  String   @default("") @db.Text
+  imageMediaId String?
+  imageMedia   Media?   @relation("ServiceImage", fields: [imageMediaId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  sortOrder    Int      @default(0)
+  isPublished  Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @default(now()) @updatedAt
+
+  @@index([isPublished, sortOrder])
+}
+
+model Enquiry {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String
+  eventType String
+  eventDate String   @default("")
+  venue     String   @default("")
+  message   String
+  createdAt DateTime @default(now())
+  read      Boolean  @default(false)
+}
+
+model EnquiryRateLimit {
+  id          String   @id
+  windowStart DateTime
+  attempts    Int      @default(0)
+  expiresAt   DateTime
+
+  @@index([expiresAt])
+}
