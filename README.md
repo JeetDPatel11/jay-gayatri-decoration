@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Jay Gayatri Decoration – Business Website
 
-## Getting Started
+A full-stack, responsive business website developed for Jay Gayatri Decoration, an event and wedding decoration business based in Unjha, Gujarat, serving cities, towns, and villages across North Gujarat.
 
-First, run the development server:
+## 🌐 Live Website
+https://jay-gayatri-decoration.vercel.app/
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 📌 Project Overview
+The website provides an online presence for the business, showcasing decoration services, event galleries, business information, and customer enquiry facilities.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+It also includes a secure admin dashboard to manage business information, services, gallery content, and customer enquiries.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ✨ Key Features
+- Responsive business website
+- Dynamic business information management
+- Services management
+- Event gallery with categories
+- Image and video management
+- Customer enquiry form
+- Admin dashboard with authentication
+- Enquiry management and deletion
+- PostgreSQL database integration
+- Cloudinary media storage integration
+- Production deployment using Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠️ Technology Stack
+- **Frontend:** Next.js, React, TypeScript, Tailwind CSS
+- **Backend:** Next.js API Routes
+- **Database:** PostgreSQL
+- **ORM:** Prisma
+- **Media Storage:** Cloudinary
+- **Deployment:** Vercel
+- **Version Control:** Git & GitHub
 
-## Learn More
+## 🎯 Project Objective
+To build a professional digital platform that helps a local decoration business showcase its services, display previous event work, and receive customer enquiries online.
 
-To learn more about Next.js, take a look at the following resources:
+## 🔗 Links
+- Live Website: https://jay-gayatri-decoration.vercel.app/
+- GitHub Repository: https://github.com/JeetDPatel11/jay-gayatri-decoration
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
